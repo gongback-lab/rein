@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-11T02:08:07+00:00",
+  "network": "testnet",
+  "contract_id": "CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
+  "contract_url": "https://stellar.expert/explorer/testnet/contract/CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
+  "actors": {
+    "owner": "GCGCBWOKPVNG5DIPQQDB7EK4KTXQG4GYQOZVUMEOK5AFJ7ZU7VYLXGYM",
+    "agent": "GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF",
+    "search_merchant": "GB7Z3F6THY2DMNDXQ43NXBLPWI6OJFWRCS6HJBYIHGNMCR2O5H4ZPZFN",
+    "compute_merchant": "GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64"
+  },
+  "policy": {
+    "per_tx_limit": "0.5",
+    "daily_limit": "2",
+    "merchant_caps": {
+      "search": "0.6",
+      "compute": "2"
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "title": "Owner puts 20 XLM in the vault",
+      "fn": "fund",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "b4a9e2909e2d516d3f0d4be68f3f5d5d3764c89dd946911536e608607ae2793c",
+      "detail": "vault = 20.0000000 XLM"
+    },
+    {
+      "n": 2,
+      "title": "Owner signs the agent's policy",
+      "fn": "set_agent",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "d428e853194588ac9455b8bf77db7b03327909a35c0992f7d6042a583f066f01",
+      "detail": "0.5 XLM per payment, 2 XLM per day, 2 approved merchants"
+    },
+    {
+      "n": 3,
+      "title": "Agent asks the contract first (dry_run, no money moves)",
+      "fn": "dry_run",
+      "status": "ok (no transaction)",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": null,
+      "detail": "no state change, no fee"
+    },
+    {
+      "n": 4,
+      "title": "Agent pays the search API 0.25 XLM",
+      "fn": "pay",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "4d5bf23ce1b2d62d6e0c64713fcc25daed273aee6f4095e8adbff443fb58fe6a",
+      "detail": ""
+    },
+    {
+      "n": 5,
+      "title": "Same merchant, beyond its 0.6 XLM daily cap",
+      "fn": "pay",
+      "status": "refused (MerchantCapExceeded)",
+      "expected": "refused",
+      "matches_expected": true,
+      "tx": null,
+      "detail": "contract refused, nothing moved"
+    },
+    {
+      "n": 6,
+      "title": "Compute bill of 1 XLM is above the 0.5 XLM per-payment cap",
+      "fn": "pay",
+      "status": "refused (PerTxLimitExceeded)",
+      "expected": "refused",
+      "matches_expected": true,
+      "tx": null,
+      "detail": ""
+    },
+    {
+      "n": 7,
+      "title": "Agent escalates the 1 XLM bill to the owner",
+      "fn": "request_payment",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "b980262c2a3f4a5d8d75ea91c32259159fe07fa36adb21fb30449142dd229bd7",
+      "detail": "request #1 pending"
+    },
+    {
+      "n": 8,
+      "title": "Owner approves the escalation",
+      "fn": "approve_request",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "17132bf9f4e97124da4717409d3d36d587cbb76c0db174ed090efe56115cfec2",
+      "detail": "receipt #2, paid by a human decision"
+    },
+    {
+      "n": 9,
+      "title": "Agent retries the first payment id (network flap)",
+      "fn": "pay",
+      "status": "refused (DuplicatePayment)",
+      "expected": "refused",
+      "matches_expected": true,
+      "tx": null,
+      "detail": "idempotency key stops the double charge"
+    },
+    {
+      "n": 10,
+      "title": "Agent spends 0.4 more, still inside today's 2 XLM",
+      "fn": "pay",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "dfd2dcd6b632b3cdf1ad5d3e001954c928dba90fa1707fbc1d9e2fe9d6e32008",
+      "detail": ""
+    },
+    {
+      "n": 11,
+      "title": "Next 0.4 XLM would pass the daily budget",
+      "fn": "pay",
+      "status": "refused (DailyLimitExceeded)",
+      "expected": "refused",
+      "matches_expected": true,
+      "tx": null,
+      "detail": "today's budget is spent"
+    },
+    {
+      "n": 12,
+      "title": "Owner hits the kill switch, then the agent tries again",
+      "fn": "pay",
+      "status": "refused (Paused)",
+      "expected": "refused",
+      "matches_expected": true,
+      "tx": null,
+      "detail": "owner pause beats every policy"
+    },
+    {
+      "n": 13,
+      "title": "Owner withdraws the 18.3500000 XLM left in the vault",
+      "fn": "withdraw",
+      "status": "settled",
+      "expected": "settled",
+      "matches_expected": true,
+      "tx": "e26c22a33824d18d82ea73e002754612fe349799bd078ab0e61bf164653e22e7",
+      "detail": ""
+    }
+  ],
+  "receipts": [
+    {
+      "id": 1,
+      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"2500000\",\"at\":1796954846,\"id\":1,\"memo\":\"search: 40 queries\",\"merchant\":\"GB7Z3F6THY2DMNDXQ43NXBLPWI6OJFWRCS6HJBYIHGNMCR2O5H4ZPZFN\",\"owner_approved\":false,\"payment_id\":\"1211020657-search-1\"}"
+    },
+    {
+      "id": 2,
+      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"10000000\",\"at\":1796954861,\"id\":2,\"memo\":\"gpu hour\",\"merchant\":\"GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64\",\"owner_approved\":true,\"payment_id\":\"1211020657-compute-1\"}"
+    },
+    {
+      "id": 3,
+      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"4000000\",\"at\":1796954866,\"id\":3,\"memo\":\"gpu minutes\",\"merchant\":\"GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64\",\"owner_approved\":false,\"payment_id\":\"1211020657-compute-2\"}"
+    }
+  ],
+  "spend_view": "{\"day\":20798,\"settlements\":3,\"spent_today\":\"16500000\",\"total_settled\":\"16500000\"}",
+  "vault_after_withdraw": "0",
+  "settled_transactions": 7,
+  "ok": true
+}

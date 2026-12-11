@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-11T02:06:42+00:00",
+  "contract_id": "CADOYGD3GGOY2VMOUQ4PYELISAH64KP36KD2AKGG3IT35Y5PVPPSP5TG",
+  "cases": [
+    {
+      "n": 1,
+      "case": "vault funded with 100 XLM",
+      "expected": "1000000000",
+      "actual": "1000000000",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 2,
+      "case": "unknown agent key is refused",
+      "expected": "AgentNotRegistered",
+      "actual": "AgentNotRegistered",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 3,
+      "case": "owner registers agent policy",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "38a1bf5a6363b41e2c19039d378c71a08feb89f73ed917116ecfa50e82350bcd",
+      "note": "null"
+    },
+    {
+      "n": 4,
+      "case": "dry_run passes inside the policy",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": null,
+      "note": "null"
+    },
+    {
+      "n": 5,
+      "case": "dry_run refuses above the per-payment cap",
+      "expected": "PerTxLimitExceeded",
+      "actual": "PerTxLimitExceeded",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 6,
+      "case": "settle 1 XLM",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "27826f16f86277f2fae9992708b1f4f642d4365878e064b86d217b98b79c2a79",
+      "note": "1"
+    },
+    {
+      "n": 7,
+      "case": "settle 0.2 XLM",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "dfa3c3c8ac7077e4d1cf8da1e2ad6e28e31b83eff79a178ba59ff7c3fbb0ee9f",
+      "note": "2"
+    },
+    {
+      "n": 8,
+      "case": "burst above the daily budget is refused",
+      "expected": "DailyLimitExceeded",
+      "actual": "DailyLimitExceeded",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 9,
+      "case": "settle the last 0.8 XLM of the day",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "250e36774f48c2c7444177593f520a7d2159939d7ec413677319642ea49fe88c",
+      "note": "3"
+    },
+    {
+      "n": 10,
+      "case": "one stroop over the daily budget is refused",
+      "expected": "DailyLimitExceeded",
+      "actual": "DailyLimitExceeded",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 11,
+      "case": "zero amount is refused",
+      "expected": "AmountInvalid",
+      "actual": "AmountInvalid",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 12,
+      "case": "replaying a settled payment id is refused",
+      "expected": "DuplicatePayment",
+      "actual": "DuplicatePayment",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 13,
+      "case": "unlisted merchant is refused",
+      "expected": "MerchantNotAllowed",
+      "actual": "MerchantNotAllowed",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 14,
+      "case": "listed merchant above its daily cap is refused",
+      "expected": "MerchantCapExceeded",
+      "actual": "MerchantCapExceeded",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 15,
+      "case": "owner approves an escalated payment",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "9bb73a772ef62ccc0f4b5d9e308738f2365acdc140d5ba838c835399da2cc7f3",
+      "note": "5"
+    },
+    {
+      "n": 16,
+      "case": "rejected payment id can be paid again",
+      "expected": "ok",
+      "actual": "ok",
+      "pass": true,
+      "tx": "ab405a34402184ed6583a13ef3567b81d6fd5c1af260e93792a99df851e45ec7",
+      "note": "6"
+    },
+    {
+      "n": 17,
+      "case": "paused agent is refused",
+      "expected": "AgentPaused",
+      "actual": "AgentPaused",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 18,
+      "case": "expired policy is refused",
+      "expected": "AgentExpired",
+      "actual": "AgentExpired",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 19,
+      "case": "owner pause stops the agent",
+      "expected": "Paused",
+      "actual": "Paused",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    },
+    {
+      "n": 20,
+      "case": "withdrawing more than the vault is refused",
+      "expected": "InsufficientVault",
+      "actual": "InsufficientVault",
+      "pass": true,
+      "tx": null,
+      "note": ""
+    }
+  ]
+}

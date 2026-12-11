@@ -1,0 +1,12 @@
+{
+  "project": "rein",
+  "network": "testnet",
+  "contract_id": "CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
+  "contract_url": "https://stellar.expert/explorer/testnet/contract/CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
+  "owner_key": "rein-owner",
+  "owner": "GCGCBWOKPVNG5DIPQQDB7EK4KTXQG4GYQOZVUMEOK5AFJ7ZU7VYLXGYM",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "token_symbol": "XLM",
+  "deployed_at": "2026-12-11T02:06:57+00:00",
+  "wasm": "target/wasm32v1-none/release/rein.wasm"
+}
