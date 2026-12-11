@@ -137,7 +137,7 @@ def write_page(demo: dict | None = None, eval_run: dict | None = None) -> Path:
         body.append(_eval_section(eval_run))
     body += [
         "<h2>Reproduce it</h2>",
-        "<pre>git clone https://github.com/gongback-lab/rein &amp;&amp; cd rein\nmake build      # stellar contract build\nmake test       # 33 unit tests on the contract\nmake deploy     # deploy your own instance to testnet\nmake demo       # the 13-step story above\nmake eval       # the 20-case evaluation set</pre>",
+        "<pre>git clone https://github.com/gongback-lab/rein &amp;&amp; cd rein\nmake build      # stellar contract build\nmake test       # 29 unit tests on the contract\nmake deploy     # deploy your own instance to testnet\nmake demo       # the 13-step story above\nmake eval       # the 20-case evaluation set</pre>",
         '<p>One signer key is enough to try it: the scripts create their own testnet identities with <code>stellar keys generate --fund</code>.</p>',
         '<div class="foot">Generated from <code>evidence/demo-run.json</code> and <code>evidence/eval-run.json</code>. Contract source: <a href="https://github.com/gongback-lab/rein">github.com/gongback-lab/rein</a>.</div>',
         "</div>",
