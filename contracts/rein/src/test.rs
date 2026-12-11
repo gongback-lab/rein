@@ -74,10 +74,16 @@ fn ready(f: &Fixture, per_tx: i128, daily: i128, amount: i128) {
     f.client.fund(&f.owner, &amount);
 }
 
-fn err_of<T>(res: Result<Result<T, Error>, soroban_sdk::InvokeError>) -> Error {
+/// The generated `try_*` wrappers return `Result<Result<T, Error>, _>`: the contract's
+/// own error is the inner one; the outer one means the call never reached the contract.
+fn err_of<T, E: core::fmt::Debug>(res: Result<Result<T, Error>, E>) -> Error {
     match res {
-        Err(Ok(e)) => e,
-        other => panic!("expected a contract error, got {:?}", other),
+        Ok(Err(e)) => e,
+        Ok(Ok(_)) => panic!("expected the contract to refuse, but it succeeded"),
+        Err(e) => panic!(
+            "expected a contract error, the call failed before it ran: {:?}",
+            e
+        ),
     }
 }
 
@@ -545,10 +551,10 @@ fn unknown_agent_cannot_pay() {
 fn dry_run_answers_without_moving_funds() {
     let f = fixture();
     ready(&f, 10 * TOKEN, 0, 50 * TOKEN);
-    assert_eq!(
-        f.client.dry_run(&f.agent, &f.merchant, &(10 * TOKEN)),
-        Ok(())
-    );
+    assert!(f
+        .client
+        .dry_run(&f.agent, &f.merchant, &(10 * TOKEN))
+        .is_ok());
     assert_eq!(
         err_of(f.client.try_dry_run(&f.agent, &f.merchant, &(11 * TOKEN))),
         Error::PerTxLimitExceeded
