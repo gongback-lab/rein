@@ -554,10 +554,7 @@ fn unknown_agent_cannot_pay() {
 fn dry_run_answers_without_moving_funds() {
     let f = fixture();
     ready(&f, 10 * TOKEN, 0, 50 * TOKEN);
-    assert!(f
-        .client
-        .dry_run(&f.agent, &f.merchant, &(10 * TOKEN))
-        .is_ok());
+    f.client.dry_run(&f.agent, &f.merchant, &(10 * TOKEN));
     assert_eq!(
         err_of(f.client.try_dry_run(&f.agent, &f.merchant, &(11 * TOKEN))),
         Error::PerTxLimitExceeded
