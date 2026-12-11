@@ -49,6 +49,9 @@ make demo      # deploy a fresh instance and run the 13-step story (creates its 
 make eval      # deploy a fresh instance and run the 20-case evaluation set
 ```
 
+No `make`? The same four commands are `stellar contract build`, `cargo test`,
+`python3 scripts/demo.py` and `python3 scripts/eval.py`.
+
 `make demo` is the one command to start the demo: it prints each step, each refusal reason, and a `stellar.expert` link for every transaction, then regenerates `docs/index.html`. Both scripts use throwaway identities from `stellar keys generate --fund`; nothing is signed with a key that matters.
 
 Full walkthrough with the exact commands per step: [`AGENTS.md`](AGENTS.md).
