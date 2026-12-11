@@ -74,16 +74,19 @@ fn ready(f: &Fixture, per_tx: i128, daily: i128, amount: i128) {
     f.client.fund(&f.owner, &amount);
 }
 
-/// The generated `try_*` wrappers return `Result<Result<T, Error>, _>`: the contract's
-/// own error is the inner one; the outer one means the call never reached the contract.
-fn err_of<T, E: core::fmt::Debug>(res: Result<Result<T, Error>, E>) -> Error {
+/// The generated `try_*` wrappers return
+/// `Result<Result<T, ConversionError>, Result<ContractError, InvokeError>>`:
+/// `Ok(Ok(v))` success, `Err(Ok(e))` the contract refused with `e`,
+/// `Err(Err(e))` the call never reached the contract.
+fn err_of<T, C>(res: Result<Result<T, C>, Result<Error, soroban_sdk::InvokeError>>) -> Error
+where
+    C: core::fmt::Debug,
+{
     match res {
-        Ok(Err(e)) => e,
         Ok(Ok(_)) => panic!("expected the contract to refuse, but it succeeded"),
-        Err(e) => panic!(
-            "expected a contract error, the call failed before it ran: {:?}",
-            e
-        ),
+        Ok(Err(e)) => panic!("could not read the return value: {:?}", e),
+        Err(Ok(e)) => e,
+        Err(Err(e)) => panic!("the call failed before the contract ran: {:?}", e),
     }
 }
 
