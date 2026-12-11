@@ -1,8 +1,11 @@
 # Rein
 
+[![ci](https://github.com/gongback-lab/rein/actions/workflows/ci.yml/badge.svg)](https://github.com/gongback-lab/rein/actions/workflows/ci.yml)
+[![live evidence](https://img.shields.io/badge/evidence-live%20page-f7b955)](https://gongback-lab.github.io/rein/)
+
 **A spend policy for AI agent wallets on Stellar.** A human funds one vault; an agent key can spend from it only inside the limits the human signed — per payment, per day, per merchant, until an expiry date. Anything larger is escalated to the human, and every settlement leaves a receipt the books can be audited from.
 
-Live on Stellar testnet: [`CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX`](https://stellar.expert/explorer/testnet/contract/CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX) · 7 settlements in the demo run · **20/20** cases in the evaluation set · evidence page: <https://gongback-lab.github.io/rein/>
+**Check it in 3 seconds:** [evidence page](https://gongback-lab.github.io/rein/) · [contract `CAFLCMD…` on stellar.expert](https://stellar.expert/explorer/testnet/contract/CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX) · `git clone https://github.com/gongback-lab/rein && cd rein && make demo`
 
 ## The problem
 
