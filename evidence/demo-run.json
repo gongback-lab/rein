@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T02:08:07+00:00",
+  "generated_at": "2026-12-11T02:15:12+00:00",
   "network": "testnet",
-  "contract_id": "CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
-  "contract_url": "https://stellar.expert/explorer/testnet/contract/CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3",
+  "contract_id": "CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX",
+  "contract_url": "https://stellar.expert/explorer/testnet/contract/CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX",
   "actors": {
     "owner": "GCGCBWOKPVNG5DIPQQDB7EK4KTXQG4GYQOZVUMEOK5AFJ7ZU7VYLXGYM",
-    "agent": "GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF",
-    "search_merchant": "GB7Z3F6THY2DMNDXQ43NXBLPWI6OJFWRCS6HJBYIHGNMCR2O5H4ZPZFN",
-    "compute_merchant": "GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64"
+    "agent": "GCJNEBBQLWJFZ53VT5Q23VRCGNAWIFIZEFT6JFACOWZYP4ILGU4RUB3C",
+    "search_merchant": "GDCGL5AFHUCKWKNXO3AJFVZXHHHALU5EGY3W4EO5TSTLEC45MKPV4VXE",
+    "compute_merchant": "GD3JFUNNVJLUYHJWO5F6QSEWICRLD56THW4CHIOEIH4JCNK6WTFNXO2A"
   },
   "policy": {
     "per_tx_limit": "0.5",
@@ -25,7 +25,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "b4a9e2909e2d516d3f0d4be68f3f5d5d3764c89dd946911536e608607ae2793c",
+      "tx": "8b746fbfba74eae2cac1fbc7b2209e4f5553fffd37b2dcc28bc1ce617a0ee554",
       "detail": "vault = 20.0000000 XLM"
     },
     {
@@ -35,7 +35,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "d428e853194588ac9455b8bf77db7b03327909a35c0992f7d6042a583f066f01",
+      "tx": "321b8bab622364032d368596220f34aea315d0e8f3fce4847bea6eb53c783b42",
       "detail": "0.5 XLM per payment, 2 XLM per day, 2 approved merchants"
     },
     {
@@ -55,7 +55,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "4d5bf23ce1b2d62d6e0c64713fcc25daed273aee6f4095e8adbff443fb58fe6a",
+      "tx": "bd21cfc53083220d7a70823083bee5da728b60712c230b6160a0c82e59c714d7",
       "detail": ""
     },
     {
@@ -85,7 +85,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "b980262c2a3f4a5d8d75ea91c32259159fe07fa36adb21fb30449142dd229bd7",
+      "tx": "596b6c5055b0d26b20ef69723a2d40c19f28baecda77a50dadbdf8c22ad3549e",
       "detail": "request #1 pending"
     },
     {
@@ -95,7 +95,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "17132bf9f4e97124da4717409d3d36d587cbb76c0db174ed090efe56115cfec2",
+      "tx": "e090cf6d53efd3e9fa4e433b9d39e96cc34670bc39118fd92771b5df817189e5",
       "detail": "receipt #2, paid by a human decision"
     },
     {
@@ -115,7 +115,7 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "dfd2dcd6b632b3cdf1ad5d3e001954c928dba90fa1707fbc1d9e2fe9d6e32008",
+      "tx": "737da77b2f65f52b61e2331308064054aa987e6e5dac8ad14389bfa2f0df35e6",
       "detail": ""
     },
     {
@@ -145,22 +145,22 @@
       "status": "settled",
       "expected": "settled",
       "matches_expected": true,
-      "tx": "e26c22a33824d18d82ea73e002754612fe349799bd078ab0e61bf164653e22e7",
+      "tx": "246cab26e43b73240b85db5df7410442cafaa9d98f77a9eaf9d90790d55f1ef3",
       "detail": ""
     }
   ],
   "receipts": [
     {
       "id": 1,
-      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"2500000\",\"at\":1796954846,\"id\":1,\"memo\":\"search: 40 queries\",\"merchant\":\"GB7Z3F6THY2DMNDXQ43NXBLPWI6OJFWRCS6HJBYIHGNMCR2O5H4ZPZFN\",\"owner_approved\":false,\"payment_id\":\"1211020657-search-1\"}"
+      "raw": "{\"agent\":\"GCJNEBBQLWJFZ53VT5Q23VRCGNAWIFIZEFT6JFACOWZYP4ILGU4RUB3C\",\"amount\":\"2500000\",\"at\":1796955281,\"id\":1,\"memo\":\"search: 40 queries\",\"merchant\":\"GDCGL5AFHUCKWKNXO3AJFVZXHHHALU5EGY3W4EO5TSTLEC45MKPV4VXE\",\"owner_approved\":false,\"payment_id\":\"1211021412-search-1\"}"
     },
     {
       "id": 2,
-      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"10000000\",\"at\":1796954861,\"id\":2,\"memo\":\"gpu hour\",\"merchant\":\"GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64\",\"owner_approved\":true,\"payment_id\":\"1211020657-compute-1\"}"
+      "raw": "{\"agent\":\"GCJNEBBQLWJFZ53VT5Q23VRCGNAWIFIZEFT6JFACOWZYP4ILGU4RUB3C\",\"amount\":\"10000000\",\"at\":1796955291,\"id\":2,\"memo\":\"gpu hour\",\"merchant\":\"GD3JFUNNVJLUYHJWO5F6QSEWICRLD56THW4CHIOEIH4JCNK6WTFNXO2A\",\"owner_approved\":true,\"payment_id\":\"1211021412-compute-1\"}"
     },
     {
       "id": 3,
-      "raw": "{\"agent\":\"GC3FK5GN2LLGJBPRTZWTXGBRUZJSPPSZK5PAFTOS5FEWFD2QOI7TPDEF\",\"amount\":\"4000000\",\"at\":1796954866,\"id\":3,\"memo\":\"gpu minutes\",\"merchant\":\"GBUEOEJRVZK2G4QFKECTHEEETL4WL2P4WK5MSVS5JLWJ3PCUAZYQBD64\",\"owner_approved\":false,\"payment_id\":\"1211020657-compute-2\"}"
+      "raw": "{\"agent\":\"GCJNEBBQLWJFZ53VT5Q23VRCGNAWIFIZEFT6JFACOWZYP4ILGU4RUB3C\",\"amount\":\"4000000\",\"at\":1796955296,\"id\":3,\"memo\":\"gpu minutes\",\"merchant\":\"GD3JFUNNVJLUYHJWO5F6QSEWICRLD56THW4CHIOEIH4JCNK6WTFNXO2A\",\"owner_approved\":false,\"payment_id\":\"1211021412-compute-2\"}"
     }
   ],
   "spend_view": "{\"day\":20798,\"settlements\":3,\"spent_today\":\"16500000\",\"total_settled\":\"16500000\"}",

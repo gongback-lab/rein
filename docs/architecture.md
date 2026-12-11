@@ -45,13 +45,17 @@ Persistent entries are kept alive with `extend_ttl(…, 1 day, 90 days)` on ever
 
 `request_payment` requires the agent key, keeps the payment id reserved (`PaymentId = 2`) and stores a request with a 24h deadline. `approve_request` (owner key) re-checks that the agent is still registered, live and unexpired, that the request is still inside its window, that the vault can cover it, and that the reservation is intact; then it transfers, books the spend with `owner_approved = true`, and flips the request to `Approved`. `reject_request` marks it `Rejected` and **deletes** the payment id so the agent can retry that work through another route.
 
+## Write order
+
+`pay` and `approve_request` write the spend counters, the receipt and the payment id **before** calling `token.transfer`. Two reasons: a hostile or buggy asset contract that calls back into Rein finds every budget already spent and every id already used, so it cannot be replayed; and a transfer that fails reverts the whole transaction, so the books never disagree with the vault. The receipt id is therefore assigned before the money moves, and a receipt exists only if the transaction succeeded.
+
 ## Invariants
 
 - A settlement can only move tokens out of the vault to the merchant named in that call; there is no generic "transfer from the vault" path.
 - `vault_balance() == token.balance(contract)` at all times — the contract never keeps a shadow balance it could disagree with.
 - Sum of settled receipts per day ≤ `daily_limit` unless the owner personally approved the difference.
 - One `payment_id` yields at most one settlement, forever.
-- The owner can always `withdraw`, `set_paused` and `remove_agent`; no agent action can block those.
+- The owner can always `withdraw`, `set_paused` and `remove_agent`; no agent action can block those. (Withdrawing while a payment request is pending can make that approval fail with `InsufficientVault` — the request then stays pending until it expires.)
 
 ## Trust model and threat notes
 

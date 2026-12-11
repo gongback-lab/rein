@@ -2,7 +2,7 @@
 
 **A spend policy for AI agent wallets on Stellar.** A human funds one vault; an agent key can spend from it only inside the limits the human signed — per payment, per day, per merchant, until an expiry date. Anything larger is escalated to the human, and every settlement leaves a receipt the books can be audited from.
 
-Live on Stellar testnet: [`CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3`](https://stellar.expert/explorer/testnet/contract/CDXBHERLL2PQVQ434RORASV3TSBTN7P2QQBDMGKC6SX6JUPDTZE74UZ3) · 7 settlements in the demo run · **20/20** cases in the evaluation set · evidence page: <https://gongback-lab.github.io/rein/>
+Live on Stellar testnet: [`CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX`](https://stellar.expert/explorer/testnet/contract/CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX) · 7 settlements in the demo run · **20/20** cases in the evaluation set · evidence page: <https://gongback-lab.github.io/rein/>
 
 ## The problem
 

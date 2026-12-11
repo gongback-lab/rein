@@ -363,16 +363,9 @@ impl Rein {
             return Err(Error::DuplicatePayment);
         }
 
-        token::Client::new(&env, &Self::read_token(&env)).transfer(
-            &env.current_contract_address(),
-            &request.merchant,
-            &request.amount,
-        );
-        env.storage().persistent().set(
-            &DataKey::PaymentId(request.payment_id.clone()),
-            &PAYMENT_SETTLED,
-        );
-
+        // Book the spend before moving tokens: if the asset contract ever calls back
+        // into us, every budget is already spent and the call cannot be replayed.
+        // A failed transfer reverts these writes with the transaction.
         let receipt_id =
             Self::book_settlement(&env, &request.agent, &request.merchant, request.amount);
         let receipt = Receipt {
@@ -386,9 +379,18 @@ impl Rein {
             owner_approved: true,
         };
         Self::put_persistent(&env, &DataKey::Receipt(receipt_id), &receipt);
-
+        env.storage().persistent().set(
+            &DataKey::PaymentId(request.payment_id.clone()),
+            &PAYMENT_SETTLED,
+        );
         request.status = RequestStatus::Approved;
         Self::put_persistent(&env, &DataKey::Request(request_id), &request);
+
+        token::Client::new(&env, &Self::read_token(&env)).transfer(
+            &env.current_contract_address(),
+            &request.merchant,
+            &request.amount,
+        );
 
         PaymentSettled {
             agent: request.agent,
@@ -451,16 +453,9 @@ impl Rein {
             return Err(Error::DuplicatePayment);
         }
         Self::check_policy(&env, &agent, &merchant, amount)?;
-        let token = Self::read_token(&env);
-        token::Client::new(&env, &token).transfer(
-            &env.current_contract_address(),
-            &merchant,
-            &amount,
-        );
-
-        env.storage()
-            .persistent()
-            .set(&DataKey::PaymentId(payment_id.clone()), &PAYMENT_SETTLED);
+        // Book the spend before moving tokens (see approve_request): a hostile asset
+        // contract cannot reenter and spend a budget that is already used up, and a
+        // failed transfer reverts the writes with the transaction.
         let receipt_id = Self::book_settlement(&env, &agent, &merchant, amount);
         let receipt = Receipt {
             id: receipt_id,
@@ -468,11 +463,20 @@ impl Rein {
             merchant: merchant.clone(),
             amount,
             memo,
-            payment_id,
+            payment_id: payment_id.clone(),
             at: env.ledger().timestamp(),
             owner_approved: false,
         };
         Self::put_persistent(&env, &DataKey::Receipt(receipt_id), &receipt);
+        env.storage()
+            .persistent()
+            .set(&DataKey::PaymentId(payment_id), &PAYMENT_SETTLED);
+
+        token::Client::new(&env, &Self::read_token(&env)).transfer(
+            &env.current_contract_address(),
+            &merchant,
+            &amount,
+        );
 
         PaymentSettled {
             agent,
