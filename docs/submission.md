@@ -2,7 +2,7 @@
 
 **Hackathon:** Stellar Hacks: Full Orbit (DoraHacks, Stellar Development Foundation)
 **Project:** Rein — a spend policy for AI agent wallets on Stellar
-**Status:** prepared for the DoraHacks submission in the Stellar Hacks: Full Orbit window, which opened 2026-12-14 16:00 UTC. This page is the repository side of it: what a judge can open, check and run without trusting the BUIDL text.
+**Status:** submitted to Stellar Hacks: Full Orbit on DoraHacks — BUIDL <https://dorahacks.io/build/54568> (under review; the organizer keeps the build list private until judging). This page is the repository side of it: what a judge can open, check and run without trusting the BUIDL text.
 **Network:** Stellar testnet (Soroban, Protocol 30 "Bell")
 
 This page is for judges: what to open first, what was verified and when, and what is not finished. Nothing here claims more than the repository can show.
@@ -86,4 +86,4 @@ Not finished, stated in the README as well:
 ## Log
 
 - 2026-12-11 — contract, tests, demo, evaluation set, evidence page, CI.
-- 2026-12-15 — repository and on-chain references re-checked for the Stellar Hacks: Full Orbit submission; this page added.
+- 2026-12-15 — submitted to Stellar Hacks: Full Orbit on DoraHacks (BUIDL <https://dorahacks.io/build/54568>); repository and on-chain references re-checked before submitting.
