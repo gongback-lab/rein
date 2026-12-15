@@ -7,6 +7,8 @@
 
 **Check it in 3 seconds:** [evidence page](https://gongback-lab.github.io/rein/) · [contract `CAFLCMD…` on stellar.expert](https://stellar.expert/explorer/testnet/contract/CAFLCMDWZLCYUZOANIDAQF2WRGHGFAKVSUUJPIC3AA4PQJUKXLG7I6TX) · `git clone https://github.com/gongback-lab/rein && cd rein && make demo`
 
+**Judging or reviewing it?** [`docs/submission.md`](docs/submission.md) has the three-minute path, the on-chain evidence with transaction hashes, what was verified and how, and what is not finished.
+
 ## The problem
 
 Agent wallets today are one key with one balance. Give an agent a key and you have given it everything: the whole balance, every merchant, forever. Existing smart-account policies (OpenZeppelin's spending-limit policy, for example) can **stop** a payment. What the human on the other end actually needs is a *ledger*: how much went where today, why a big bill was allowed, and a way to say "not this one, ask me".
